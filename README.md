@@ -4,6 +4,8 @@ A hybrid quantum-classical classifier for semiconductor wafer defects, trained o
 wafer map dataset and compared with classical models on the same inputs. It has a 3D web
 interface and a web API, and both take your own wafer maps as input.
 
+**Live site:** https://quantum-eyes-on-silicon.vercel.app · **Web API:** https://quantum-eyes-on-silicon.vercel.app/api/predict
+
 It answers two questions about a wafer:
 
 1. **Detection:** is the wafer normal or defective?
@@ -66,11 +68,11 @@ There are three ways to use it. All three run the same trained model and give th
 or upload a CSV, text or JSON file. The verdict and defect type update as you draw, and the
 3D view shows your wafer going through the circuit.
 
-**2. The web API**, once the site is on Vercel. Send the map as JSON, as one string per row
+**2. The web API.** Send the map as JSON, as one string per row
 or as lists of numbers:
 
 ```bash
-curl -X POST https://YOUR-SITE.vercel.app/api/predict \
+curl -X POST https://quantum-eyes-on-silicon.vercel.app/api/predict \
   -H "Content-Type: application/json" \
   -d '{"map": ["0111110", "1122111", "1222211", "1122111", "0111110"]}'
 ```
@@ -104,8 +106,11 @@ A GET request to the same address returns these instructions. CSV text in the re
 
 ## Host it on Vercel
 
-The site is static files in `ui/`, and the API is one Node function in `api/`. The quantum
+The project is live at https://quantum-eyes-on-silicon.vercel.app. The site is static files
+in `ui/`, and the API is one Node function in `api/`. The quantum
 circuit is small enough to simulate in JavaScript, so no Python runs on Vercel.
+
+To deploy your own copy:
 
 1. Sign in at https://vercel.com with your GitHub account.
 2. Choose **Add New → Project** and import this repository.
