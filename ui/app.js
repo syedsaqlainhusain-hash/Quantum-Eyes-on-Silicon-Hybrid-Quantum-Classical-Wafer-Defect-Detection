@@ -6,17 +6,19 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { simulate } from "./quantum.js";
+import model from "./model.js";
+import { inspect, parseWaferMap } from "./predict.js";
 
 const $ = (id) => document.getElementById(id);
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NICE = { none: "Normal" };
-const nice = (label) => NICE[label] ?? label;
+const nice = (label) => esc(NICE[label] ?? label);
 const fmt = (v, d = 2) => v.toFixed(d);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const STAGES = ["Load", "Encode 1", "Layer 1", "Encode 2", "Layer 2", "Encode 3", "Layer 3"];
 
 const demo = await (await fetch("data/demo.json")).json();
-const N = demo.circuits.detection.qubits;
+const N = model.qubits;
 const state = { wafer: null, task: "detection", t: -1, playing: !REDUCED, runs: {}, filter: "all", autoNext: false };
 
 // ---------- 3D scene ----------
@@ -261,37 +263,37 @@ renderer.setAnimationLoop((now) => {
 });
 
 // ---------- Wafer selection and pipeline ----------
-function runCircuits(w) {
-  const runs = {};
-  let worst = 0;
-  for (const task of ["detection", "determination"]) {
-    runs[task] = simulate(demo.circuits[task], w[task].angles);
-    runs[task].probs.forEach((p, i) => (worst = Math.max(worst, Math.abs(p - w[task].python_probs[i]))));
+// Runs the whole pipeline in the browser: features, compression and both circuits.
+function load(wafer) {
+  const result = inspect(wafer.map.map((row) => [...row].map(Number)));
+  state.wafer = wafer;
+  state.runs = result;
+  state.defect = result.isDefect;
+  state.forceDetermination = false;
+  if (wafer.python) {
+    let worst = 0;
+    for (const task of ["detection", "determination"])
+      result[task].probs.forEach((p, i) => (worst = Math.max(worst, Math.abs(p - wafer.python[task][i]))));
+    state.runs.worst = worst;
   }
-  runs.worst = worst;
-  return runs;
+  buildWafer(wafer.map);
+  document.querySelectorAll(".thumb").forEach((el) => el.classList.toggle("active", demo.wafers[+el.dataset.i] === wafer.source));
+  setTask("detection", true);
 }
 
 function select(index) {
   const w = demo.wafers[index];
-  state.wafer = index;
-  state.runs = runCircuits(w);
-  state.defect = state.runs.detection.probs[1] >= demo.detection_threshold;
-  state.forceDetermination = false;
-  buildWafer(w.map);
-  document.querySelectorAll(".thumb").forEach((el) => el.classList.toggle("active", +el.dataset.i === index));
-  setTask("detection", true);
-  renderReport();
+  load({ map: w.map, label: w.label, lot: w.lot, python: { detection: w.detection, determination: w.determination }, source: w });
 }
 
 function setTask(task, restart) {
   state.task = task;
   document.querySelectorAll(".circuit-toggle button").forEach((b) => b.classList.toggle("active", b.dataset.task === task));
   if (restart) state.t = REDUCED ? 6 : -1;
-  const angles = demo.wafers[state.wafer][task].angles;
+  const angles = state.runs[task].angles;
   qubitLabels.forEach((el, i) => (el.innerHTML = `q${i} <b style="color:#7fe7ff">${angles[i] >= 0 ? "+" : ""}${fmt(angles[i])}</b>`));
   gates.filter((g) => g.kind === "rot").forEach((g) => {
-    const [phi, theta, omega] = demo.circuits[task].weights[g.l][g.i];
+    const [phi, theta, omega] = model.circuits[task].weights[g.l][g.i];
     g.mesh.rotation.set(theta, phi, omega);
   });
   if (!REDUCED) state.playing = true;
@@ -347,11 +349,12 @@ function dial(angle, i) {
 
 function renderReport() {
   if (state.wafer == null) return;
-  const w = demo.wafers[state.wafer];
+  const w = state.wafer;
   const det = state.runs.detection, dtm = state.runs.determination;
-  const p = det.probs[1], thr = demo.detection_threshold;
+  const p = det.probs[1], thr = model.detection_threshold;
+  const known = w.label != null;
   const truthDefect = w.label !== "none";
-  const cls = demo.circuits.determination.classes;
+  const cls = model.circuits.determination.classes;
   const order = dtm.probs.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
   const predicted = cls[order[0][1]];
   const showType = state.defect || state.forceDetermination;
@@ -359,12 +362,16 @@ function renderReport() {
   const outcome = !state.defect && !truthDefect ? "Correct" : state.defect !== truthDefect
     ? (state.defect ? "False alarm" : "Missed defect") : predicted === w.label ? "Correct" : "Wrong defect type";
 
-  const stood = w.features.map((z, i) => [z, i]).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0])).slice(0, 4);
+  const { mean, scale } = model.reducers.detection;
+  const stood = state.runs.features.map((f, i) => [(f - mean[i]) / scale[i], i]).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0])).slice(0, 4);
   $("report").innerHTML = `
     <div class="card">
-      <h3><span>Wafer</span><span class="num">${w.lot}</span></h3>
+      ${known ? `<h3><span>Wafer</span><span class="num">${esc(w.lot)}</span></h3>
       <div class="verdict">${nice(w.label)} <span class="sub" style="font-weight:400">true label from the dataset</span></div>
-      <div class="sub" style="margin-top:6px">Pipeline result: <span class="pill ${right ? "good" : "bad"}">${right ? "✓" : "✗"} ${outcome}</span></div>
+      <div class="sub" style="margin-top:6px">Pipeline result: <span class="pill ${right ? "good" : "bad"}">${right ? "✓" : "✗"} ${outcome}</span></div>`
+      : `<h3><span>Wafer</span><span class="num">${w.map.length} × ${w.map[0].length}</span></h3>
+      <div class="verdict">${esc(w.name)}</div>
+      <div class="sub" style="margin-top:6px">Your input has no true label, so the result can't be scored.</div>`}
     </div>
     <div class="card">
       <h3><span>1 · Detection</span><span>quantum circuit</span></h3>
@@ -375,22 +382,23 @@ function renderReport() {
     <div class="card">
       <h3><span>2 · Determination</span><span>quantum circuit</span></h3>
       ${showType ? `<div class="bars">${order.map(([v, i]) => `
-        <div class="bar-row ${i === order[0][1] ? "top" : ""}"><span>${cls[i]}${cls[i] === w.label ? '<span class="tag">true</span>' : ""}</span>
+        <div class="bar-row ${i === order[0][1] ? "top" : ""}"><span>${esc(cls[i])}${known && cls[i] === w.label ? '<span class="tag">true</span>' : ""}</span>
         <div class="track2"><span style="width:${v * 100}%"></span></div><span class="num">${Math.round(v * 100)}%</span></div>`).join("")}</div>
         ${state.defect ? "" : '<div class="sub" style="margin-top:8px">For reference only. This model was trained on defective wafers, and detection found no defect here.</div>'}`
         : `<div class="sub">Not run, because the wafer passed detection.</div><button class="link-btn" id="force">Classify the defect type anyway</button>`}
     </div>
     <div class="card">
       <h3><span>Qubit inputs</span><span>${state.task}</span></h3>
-      <div class="angles">${w[state.task].angles.map(dial).join("")}</div>
+      <div class="angles">${state.runs[state.task].angles.map(dial).join("")}</div>
       <div class="sub" style="margin-top:8px">28 wafer features are compressed to 8 rotation angles, one per qubit.</div>
     </div>
     <div class="card">
       <h3><span>What stood out</span><span>vs. typical wafer</span></h3>
-      <ul class="stood">${stood.map(([z, i]) => `<li><span>${prettyFeature(demo.feature_names[i])}</span>
+      <ul class="stood">${stood.map(([z, i]) => `<li><span>${prettyFeature(model.feature_names[i])}</span>
         <span class="num" style="color:var(--muted)">${z > 0 ? "high" : "low"} ${z > 0 ? "+" : ""}${fmt(z, 1)}σ</span></li>`).join("")}</ul>
     </div>
-    <div class="verify">Browser simulation matches PennyLane (largest difference ${state.runs.worst.toExponential(1)})</div>`;
+    <div class="verify">${w.python ? `Browser result matches the Python model (largest difference ${state.runs.worst.toExponential(1)})`
+      : "Computed in your browser with the trained model"}</div>`;
   const force = $("force");
   if (force) force.onclick = () => { state.forceDetermination = true; setTask("determination", true); };
 }
@@ -411,17 +419,17 @@ function thumb(w) {
 }
 
 function renderLibrary() {
-  const labelsAll = ["all", "none", ...demo.circuits.determination.classes];
-  $("filters").innerHTML = labelsAll.map((l) => `<button class="chip ${state.filter === l ? "active" : ""}" data-l="${l}" aria-pressed="${state.filter === l}">${l === "all" ? "All" : nice(l)}</button>`).join("");
+  const labelsAll = ["all", "none", ...model.circuits.determination.classes];
+  $("filters").innerHTML = labelsAll.map((l) => `<button class="chip ${state.filter === l ? "active" : ""}" data-l="${esc(l)}" aria-pressed="${state.filter === l}">${l === "all" ? "All" : nice(l)}</button>`).join("");
   const lib = $("library");
   lib.innerHTML = "";
   demo.wafers.forEach((w, i) => {
     if (state.filter !== "all" && w.label !== state.filter) return;
     const b = document.createElement("button");
-    b.className = `thumb ${i === state.wafer ? "active" : ""}`;
+    b.className = `thumb ${state.wafer?.source === w ? "active" : ""}`;
     b.dataset.i = i;
-    b.title = `${nice(w.label)} · ${w.lot}`;
-    b.setAttribute("aria-label", `Wafer from ${w.lot}, labelled ${nice(w.label)}`);
+    b.title = `${NICE[w.label] ?? w.label} · ${w.lot}`;
+    b.setAttribute("aria-label", `Wafer from ${w.lot}, labelled ${NICE[w.label] ?? w.label}`);
     b.appendChild(thumb(w));
     b.onclick = () => select(i);
     lib.appendChild(b);
@@ -457,7 +465,7 @@ function barChart(task) {
   const lo = 0.4, hi = 1, sx = (v) => ((Math.max(v, lo) - lo) / (hi - lo)) * 100;
   return `<div class="axis"><span></span><div><span>${lo}</span><span>0.6</span><span>0.8</span><span>1.0</span></div><span></span></div>` +
     rows.map((r, i) => `<div class="hbar ${r.model === "Quantum" ? "q" : ""}" data-task="${task}" data-i="${i}">
-      <span>${r.model === "Quantum" ? "Quantum circuit (ours)" : r.model}</span>
+      <span>${r.model === "Quantum" ? "Quantum circuit (ours)" : esc(r.model)}</span>
       <div class="t"><span style="width:${sx(r.macro_f1[0])}%"></span>
       ${r.runs > 1 ? "" : "<!--"}<i style="left:${sx(r.macro_f1[0] - r.macro_f1[1])}%;width:${sx(r.macro_f1[0] + r.macro_f1[1]) - sx(r.macro_f1[0] - r.macro_f1[1])}%"></i>${r.runs > 1 ? "" : "-->"}</div>
       <span class="num">${fmt(r.macro_f1[0], 3)}${r.runs > 1 ? ` ± ${fmt(r.macro_f1[1], 3)}` : ""}</span></div>`).join("");
@@ -465,20 +473,20 @@ function barChart(task) {
 
 function table(task) {
   return `<table><thead><tr><th>Model</th><th>Macro F1</th><th>Accuracy</th><th>Balanced acc.</th><th>Parameters</th><th>Train time</th></tr></thead><tbody>${
-    demo.comparison[task].map((r) => `<tr><td>${r.model}</td><td class="num">${fmt(r.macro_f1[0], 3)}</td><td class="num">${fmt(r.accuracy[0], 3)}</td>
+    demo.comparison[task].map((r) => `<tr><td>${esc(r.model)}</td><td class="num">${fmt(r.macro_f1[0], 3)}</td><td class="num">${fmt(r.accuracy[0], 3)}</td>
     <td class="num">${fmt(r.balanced_accuracy[0], 3)}</td><td class="num">${r.parameters ?? "–"}</td><td class="num">${fmt(r.seconds[0], 1)} s</td></tr>`).join("")}</tbody></table>`;
 }
 
 function confusion() {
   const q = demo.comparison.determination.find((r) => r.model === "Quantum");
-  const cls = demo.circuits.determination.classes, cm = q.confusion;
+  const cls = model.circuits.determination.classes, cm = q.confusion;
   const cols = `grid-template-columns: 80px repeat(${cls.length}, 1fr)`;
-  let html = `<div class="cm" style="${cols}"><div></div>${cls.map((c) => `<div class="h">${c}</div>`).join("")}`;
+  let html = `<div class="cm" style="${cols}"><div></div>${cls.map((c) => `<div class="h">${esc(c)}</div>`).join("")}`;
   cm.forEach((row, i) => {
     const total = row.reduce((a, b) => a + b, 0) || 1;
-    html += `<div class="h" style="justify-content:end;display:flex;align-items:center">${cls[i]}</div>` + row.map((v, j) => {
+    html += `<div class="h" style="justify-content:end;display:flex;align-items:center">${esc(cls[i])}</div>` + row.map((v, j) => {
       const s = v / total;
-      return `<div data-tip="${cls[i]} predicted as ${cls[j]}: ${v} wafers (${Math.round(s * 100)}% of true ${cls[i]})"
+      return `<div data-tip="${esc(cls[i])} predicted as ${esc(cls[j])}: ${v} wafers (${Math.round(s * 100)}% of true ${cls[i]})"
         style="background:rgba(34,179,214,${0.06 + 0.94 * s});color:${s > 0.5 ? "#06121a" : "#8b9ab3"}">${Math.round(s * 100)}</div>`;
     }).join("");
   });
@@ -519,7 +527,7 @@ $("results-view").addEventListener("mousemove", (e) => {
   const bar = e.target.closest(".hbar"), cell = e.target.closest("[data-tip]");
   if (bar) {
     const r = demo.comparison[bar.dataset.task][bar.dataset.i];
-    showTip(e, `<b>${r.model}</b><br>Macro F1 ${fmt(r.macro_f1[0], 3)} ± ${fmt(r.macro_f1[1], 3)}<br>Accuracy ${fmt(r.accuracy[0], 3)}<br>Training ${fmt(r.seconds[0], 1)} s${r.parameters ? `<br>${r.parameters} trainable parameters` : ""}`);
+    showTip(e, `<b>${esc(r.model)}</b><br>Macro F1 ${fmt(r.macro_f1[0], 3)} ± ${fmt(r.macro_f1[1], 3)}<br>Accuracy ${fmt(r.accuracy[0], 3)}<br>Training ${fmt(r.seconds[0], 1)} s${r.parameters ? `<br>${r.parameters} trainable parameters` : ""}`);
   } else if (cell) showTip(e, cell.dataset.tip);
   else tip.hidden = true;
 });
@@ -529,4 +537,102 @@ renderLibrary();
 renderResults();
 resize();
 select(demo.wafers.findIndex((w) => w.label === "Edge-Ring"));
+setupEditor();
 $("loading").remove();
+
+// ---------- Your wafer: draw, generate or upload a wafer map ----------
+function setupEditor() {
+  const canvas = $("editor");
+  const ctx = canvas.getContext("2d");
+  let size = 36, grid = [], brush = 2, painting = false;
+  const inside = (r, c) => Math.hypot(r - (size - 1) / 2, c - (size - 1) / 2) <= size / 2 - 0.3;
+  const polar = (r, c) => {
+    const y = (r - (size - 1) / 2) / (size / 2), x = (c - (size - 1) / 2) / (size / 2);
+    return [Math.hypot(x, y), Math.atan2(y, x), x, y];
+  };
+  // Synthetic patterns that resemble each defect type. They are generated here, not taken from the dataset.
+  const PATTERNS = {
+    Clean: () => 0.01,
+    Center: (rad) => (rad < 0.3 ? 0.85 : 0.02),
+    Donut: (rad) => (rad > 0.35 && rad < 0.62 ? 0.7 : 0.02),
+    "Edge-Ring": (rad) => (rad > 0.86 ? 0.8 : 0.02),
+    "Edge-Loc": (rad, th, x, y, k) => (rad > 0.68 && Math.cos(th - k.angle) > 0.82 ? 0.75 : 0.02),
+    Loc: (rad, th, x, y, k) => (Math.hypot(x - k.x, y - k.y) < 0.22 ? 0.8 : 0.02),
+    Scratch: (rad, th, x, y, k) => (Math.abs((x - k.x) * Math.sin(k.angle) - (y - k.y) * Math.cos(k.angle)) < 0.035
+      && Math.abs((x - k.x) * Math.cos(k.angle) + (y - k.y) * Math.sin(k.angle)) < 0.4 ? 0.95 : 0.015),
+    Random: () => 0.3,
+    "Near-full": () => 0.9,
+  };
+  const make = (name) => {
+    const a = Math.random() * 2 * Math.PI, d = 0.25 + Math.random() * 0.25;
+    const k = { angle: a, x: d * Math.cos(a + 1), y: d * Math.sin(a + 1) };
+    grid = Array.from({ length: size }, (_, r) => Array.from({ length: size }, (_, c) =>
+      inside(r, c) ? (Math.random() < PATTERNS[name](...polar(r, c), k) ? 2 : 1) : 0));
+    draw();
+    run(`${name} pattern (generated)`);
+  };
+  const draw = () => {
+    const H = grid.length, W = grid[0].length, cell = canvas.width / Math.max(H, W);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    grid.forEach((row, r) => row.forEach((v, c) => {
+      if (!v) return;
+      ctx.fillStyle = v === 2 ? "#ff5a3a" : "#3a4d6e";
+      ctx.fillRect(c * cell + 0.5, r * cell + 0.5, cell - 1, cell - 1);
+    }));
+  };
+  let label = "Your drawing";
+  const run = (name) => {
+    label = name;
+    $("editor-error").textContent = "";
+    load({ map: grid.map((r) => r.join("")), name });
+  };
+  const paint = (e) => {
+    const box = canvas.getBoundingClientRect(), H = grid.length, W = grid[0].length, n = Math.max(H, W);
+    const c = Math.floor(((e.clientX - box.left) / box.width) * n), r = Math.floor(((e.clientY - box.top) / box.height) * n);
+    if (r < 0 || r >= H || c < 0 || c >= W || !grid[r][c]) return;
+    grid[r][c] = brush;
+    draw();
+  };
+  canvas.addEventListener("pointerdown", (e) => { painting = true; canvas.setPointerCapture(e.pointerId); paint(e); });
+  canvas.addEventListener("pointermove", (e) => painting && paint(e));
+  canvas.addEventListener("pointerup", () => { if (painting) { painting = false; run(label.includes("edited") ? label : `${label} (edited)`); } });
+  $("patterns").innerHTML = Object.keys(PATTERNS).map((n) => `<button class="chip" data-p="${n}">${n}</button>`).join("");
+  $("patterns").onclick = (e) => { const n = e.target.closest("[data-p]")?.dataset.p; if (n) make(n); };
+  $("brush").onclick = (e) => {
+    const b = e.target.closest("[data-b]");
+    if (!b) return;
+    brush = +b.dataset.b;
+    $("brush").querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+  };
+  $("size").onchange = (e) => { size = +e.target.value; make("Clean"); };
+  $("upload").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      let data = text;
+      if (/^\s*[\[{]/.test(text)) { data = JSON.parse(text); if (!Array.isArray(data)) data = data.map ?? data.waferMap; }
+      grid = parseWaferMap(data);
+      draw();
+      run(file.name);
+    } catch (err) {
+      $("editor-error").textContent = `Could not read ${file.name}: ${err.message}`;
+    }
+    e.target.value = "";
+  };
+  $("copy-map").onclick = async () => {
+    try { await navigator.clipboard.writeText(grid.map((r) => r.join(",")).join("\n")); $("copy-map").textContent = "Copied"; }
+    catch { $("copy-map").textContent = "Copy blocked by the browser"; }
+    setTimeout(() => ($("copy-map").textContent = "Copy map as CSV"), 1800);
+  };
+  $("api-url").textContent = `${location.origin}/api/predict`;
+  grid = Array.from({ length: size }, (_, r) => Array.from({ length: size }, (_, c) => (inside(r, c) ? 1 : 0)));
+  draw();
+  document.querySelectorAll(".lib-tab").forEach((t) => (t.onclick = () => {
+    const mine = t.dataset.tab === "mine";
+    document.querySelectorAll(".lib-tab").forEach((x) => { x.classList.toggle("active", x === t); x.setAttribute("aria-selected", x === t); });
+    $("tab-test").hidden = mine;
+    $("tab-mine").hidden = !mine;
+    if (mine && !state.wafer?.name) make("Scratch");
+  }));
+}

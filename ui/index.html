@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum Eyes on Silicon · Wafer Defect Inspector</title>
+<meta name="claude:search" content="An interactive 3D inspector for semiconductor wafer defects classified by a hybrid quantum-classical model. Pick a real test wafer from the WM-811K dataset, watch its features pass through an 8-qubit circuit with Bloch spheres, and read the detection and defect-type result. A second view compares the quantum circuit with classical models in bar charts, tables and a confusion matrix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%2322b3d6%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%2322b3d6%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
@@ -25,10 +26,41 @@
 
 <main class="layout" id="inspect-view">
   <aside class="panel library" aria-label="Wafer library">
-    <h2>Test wafers</h2>
-    <p class="hint">Real wafers the models never saw during training.</p>
-    <div class="chips" id="filters" role="group" aria-label="Filter by label"></div>
-    <div class="grid" id="library"></div>
+    <div class="lib-tabs" role="tablist">
+      <button class="lib-tab active" role="tab" aria-selected="true" data-tab="test">Test wafers</button>
+      <button class="lib-tab" role="tab" aria-selected="false" data-tab="mine">Your wafer</button>
+    </div>
+    <div id="tab-test">
+      <p class="hint">Real wafers the models never saw during training.</p>
+      <div class="chips" id="filters" role="group" aria-label="Filter by label"></div>
+      <div class="grid" id="library"></div>
+    </div>
+    <div id="tab-mine" hidden>
+      <p class="hint">Paint dies, start from a pattern, or upload a wafer map. The result updates when you let go.</p>
+      <canvas id="editor" width="476" height="476" aria-label="Wafer drawing area"></canvas>
+      <div class="tools">
+        <div class="seg" id="brush" role="group" aria-label="Brush">
+          <button class="active" data-b="2">Paint failing</button><button data-b="1">Paint passing</button>
+        </div>
+        <label class="sz">Dies across <select id="size"><option>26</option><option selected>36</option><option>48</option></select></label>
+      </div>
+      <h2 style="margin-top:14px">Start from a pattern</h2>
+      <p class="hint">Generated shapes, not dataset wafers.</p>
+      <div class="chips" id="patterns"></div>
+      <h2 style="margin-top:6px">Upload a wafer map</h2>
+      <p class="hint">CSV or text with one row per line, or JSON rows. Use 0 for no die, 1 for passing and 2 for failing.</p>
+      <label class="file"><input type="file" id="upload" accept=".csv,.txt,.json">Choose file…</label>
+      <div id="editor-error" class="err" role="alert"></div>
+      <button class="link-btn" id="copy-map">Copy map as CSV</button>
+      <details class="api"><summary>Use the web API</summary>
+        <p>When this site runs on Vercel, other programs can send a wafer map to</p>
+        <code id="api-url"></code>
+        <pre>curl -X POST $URL \
+  -H "Content-Type: application/json" \
+  -d '{"map": ["0111110", "1122111", "0111110"]}'</pre>
+        <p>The answer is JSON with the verdict, the defect probability and the defect type.</p>
+      </details>
+    </div>
   </aside>
 
   <section class="stage" aria-label="3D view of the wafer and quantum circuit">
