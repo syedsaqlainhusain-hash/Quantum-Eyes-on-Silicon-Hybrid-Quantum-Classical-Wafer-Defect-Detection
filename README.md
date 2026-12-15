@@ -25,7 +25,7 @@ The quantum circuit runs on a simulator, not on quantum hardware.
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-$env:PYTHONPATH = "src"
+$env:PYTHONPATH = "src;scripts"
 ```
 
 Download http://mirlab.org/dataSet/public/MIR-WM811K.zip and extract it into
@@ -40,6 +40,23 @@ Download http://mirlab.org/dataSet/public/MIR-WM811K.zip and extract it into
 ```
 
 Scores are written to `results/comparison.json`.
+
+## 3D interface
+
+The `ui` folder holds a 3D inspector built with Three.js. It shows a real test wafer as a
+3D die map, sends its 8 encoded values through the trained circuit, and draws each qubit's
+state as an arrow in a Bloch sphere. The circuit is simulated in the browser with the trained
+weights, and the page checks its answer against PennyLane's. A second view compares every
+model's scores.
+
+```powershell
+.venv\Scripts\python scripts\export_ui.py    # after training: export wafers and weights
+.venv\Scripts\python scripts\serve_ui.py     # opens http://127.0.0.1:8000
+node tests\check_ui_simulator.mjs              # browser simulator vs PennyLane
+```
+
+Use `serve_ui.py` rather than `python -m http.server`, which can stall on large files on Windows.
+Three.js is included under its MIT licence in `ui/vendor`.
 
 ## Dataset citation
 

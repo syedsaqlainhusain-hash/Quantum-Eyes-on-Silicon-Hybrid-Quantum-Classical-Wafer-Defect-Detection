@@ -4,6 +4,8 @@ The interface re-runs the quantum circuit in the browser. Python's own predictio
 exported too, so the browser can show that both give the same answer.
 """
 import json
+import sys
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -37,8 +39,8 @@ def summary(rows):
     return out
 
 
-def main():
-    rows = json.loads((ROOT / "results" / "comparison.json").read_text())
+def main(comparison=ROOT / "results" / "comparison.json"):
+    rows = json.loads(Path(comparison).read_text())
     d = np.load(FEATURES_FILE)
     X, label, names = d["X"], d["label"], [str(n) for n in d["names"]]
 
@@ -90,4 +92,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])
