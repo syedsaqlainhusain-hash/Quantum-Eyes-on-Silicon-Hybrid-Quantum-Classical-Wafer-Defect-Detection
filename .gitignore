@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 results/train_err.txt
+
+.vercel
+.env*
