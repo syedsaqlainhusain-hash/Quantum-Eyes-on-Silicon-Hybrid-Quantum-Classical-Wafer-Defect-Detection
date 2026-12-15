@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Eyes on Silicon · Wafer Defect Inspector</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%2322b3d6%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%2322b3d6%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+    <div><h1>Quantum Eyes on Silicon</h1><p>Hybrid quantum-classical wafer defect inspector</p></div>
+  </div>
+  <nav class="views" aria-label="View">
+    <button class="view-btn active" data-view="inspect" aria-pressed="true">Inspector</button>
+    <button class="view-btn" data-view="results" aria-pressed="false">Model results</button>
+  </nav>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main class="layout" id="inspect-view">
+  <aside class="panel library" aria-label="Wafer library">
+    <h2>Test wafers</h2>
+    <p class="hint">Real wafers the models never saw during training.</p>
+    <div class="chips" id="filters" role="group" aria-label="Filter by label"></div>
+    <div class="grid" id="library"></div>
+  </aside>
+
+  <section class="stage" aria-label="3D view of the wafer and quantum circuit">
+    <div id="scene"></div>
+    <div class="stage-banner" id="banner"></div>
+    <div class="legend3d" aria-hidden="true">
+      <span><i style="background:var(--fail)"></i>Failing die</span>
+      <span><i style="background:var(--pass)"></i>Passing die</span>
+      <span><i style="background:var(--q)"></i>Encode gate</span>
+      <span><i style="background:var(--violet)"></i>Trainable gate</span>
+      <span><i class="ring"></i>Entangling gate</span>
+    </div>
+    <div class="timeline">
+      <button id="play" class="play" aria-label="Pause">❚❚</button>
+      <div class="track">
+        <input id="scrub" type="range" min="-1" max="6" step="0.01" value="-1" aria-label="Circuit progress">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="circuit-toggle" role="group" aria-label="Circuit shown">
+        <button data-task="detection" class="active">Detection</button>
+        <button data-task="determination">Determination</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel report" aria-label="Inspection report" id="report"></aside>
+</main>
+
+<main class="results" id="results-view" hidden></main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<div class="loading" id="loading">Loading wafers and trained circuits…</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
