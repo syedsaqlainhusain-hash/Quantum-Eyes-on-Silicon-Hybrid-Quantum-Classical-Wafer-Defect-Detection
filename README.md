@@ -1,11 +1,20 @@
-# Quantum machine learning for semiconductor wafer defects
+# Quantum Eyes on Silicon
 
-A hybrid quantum-classical classifier for the WM-811K wafer map dataset, compared with
-classical models trained on the same inputs. It covers two tasks:
+A hybrid quantum-classical classifier for semiconductor wafer defects, trained on the WM-811K
+wafer map dataset and compared with classical models on the same inputs. It has a 3D web
+interface and a web API, and both take your own wafer maps as input.
 
-1. **Detection:** is a wafer normal or defective?
-2. **Determination:** which of eight defect types does a defective wafer have?
+It answers two questions about a wafer:
+
+1. **Detection:** is the wafer normal or defective?
+2. **Determination:** which of eight defect types does it have?
    (Center, Donut, Edge-Loc, Edge-Ring, Loc, Near-full, Random, Scratch)
+
+The quantum circuit runs on a simulator, not on quantum hardware.
+
+## Results
+
+RESULTS_TABLE
 
 ## How it works
 
@@ -14,13 +23,85 @@ classical models trained on the same inputs. It covers two tasks:
    position and shape.
 3. `src/wafer/tasks.py` splits wafers 60/20/20 into training, validation and test sets.
    Wafers from one production lot always stay in the same set.
-4. The features are scaled and compressed to 8 values, one per qubit.
-5. `src/wafer/quantum.py` encodes those values as qubit rotations, applies three trainable
-   circuit layers, and converts the measurements into class scores.
+4. The features are scaled and compressed to 8 values, one rotation angle per qubit.
+5. `src/wafer/quantum.py` encodes those angles into 8 qubits, applies three trainable
+   entangling layers, and turns the measurements into class scores.
+6. A wafer is first checked for any defect. Only a defective wafer goes on to the defect-type circuit.
 
-The quantum circuit runs on a simulator, not on quantum hardware.
+## Give the model your own wafer
 
-## Setup (Windows, Python 3.13)
+A wafer map is a grid with **0 for no die, 1 for a passing die and 2 for a failing die**.
+For example, as CSV:
+
+```
+0,1,1,1,0
+1,1,2,1,1
+1,2,2,2,1
+1,1,2,1,1
+0,1,1,1,0
+```
+
+There are three ways to use it. All three run the same trained model and give the same answer.
+
+**1. The website.** Open the **Your wafer** tab. Paint failing dies, start from a pattern,
+or upload a CSV, text or JSON file. The verdict and defect type update as you draw, and the
+3D view shows your wafer going through the circuit.
+
+**2. The web API**, once the site is on Vercel. Send the map as JSON, as one string per row
+or as lists of numbers:
+
+```bash
+curl -X POST https://YOUR-SITE.vercel.app/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"map": ["0111110", "1122111", "1222211", "1122111", "0111110"]}'
+```
+
+The answer is JSON. This one is for `examples/center_wafer.csv`, rounded:
+
+```json
+{
+  "verdict": "defect",
+  "defect_probability": 0.996,
+  "alarm_threshold": 0.73,
+  "defect_type": "Center",
+  "defect_type_probabilities": {
+    "Center": 0.972, "Donut": 0.008, "Edge-Loc": 0.002, "Edge-Ring": 0.000,
+    "Loc": 0.011, "Near-full": 0.000, "Random": 0.006, "Scratch": 0.000
+  },
+  "wafer_size": [25, 27]
+}
+```
+
+A GET request to the same address returns these instructions. CSV text in the request body also works.
+
+**3. Python, on your computer:**
+
+```powershell
+.venv\Scripts\python scripts\predict.py examples\center_wafer.csv
+```
+
+`examples/center_wafer.csv` is a real test wafer that the model classifies correctly.
+`examples/scratch_wafer_missed.csv` is a real scratch that it misses: faint scratches are its weakest case.
+
+## Host it on Vercel
+
+The site is static files in `ui/`, and the API is one Node function in `api/`. The quantum
+circuit is small enough to simulate in JavaScript, so no Python runs on Vercel.
+
+1. Sign in at https://vercel.com with your GitHub account.
+2. Choose **Add New → Project** and import this repository.
+3. Leave every setting as it is: `vercel.json` already sets them. Click **Deploy**.
+
+Or from a terminal, in the project folder:
+
+```powershell
+npx vercel          # sign in when asked, accept the defaults
+npx vercel --prod
+```
+
+## Run locally
+
+Setup (Windows, Python 3.13):
 
 ```powershell
 py -3.13 -m venv .venv
@@ -31,31 +112,29 @@ $env:PYTHONPATH = "src;scripts"
 Download http://mirlab.org/dataSet/public/MIR-WM811K.zip and extract it into
 `data/raw/extracted`. Allow about 6 GB of disk space.
 
-## Run
-
 ```powershell
-.venv\Scripts\python -m pytest                  # automated checks
+.venv\Scripts\python -m pytest                  # Python tests
 .venv\Scripts\python scripts\prepare_data.py    # extract features, about 2 minutes
-.venv\Scripts\python scripts\train_compare.py   # train and compare all models
-```
-
-Scores are written to `results/comparison.json`.
-
-## 3D interface
-
-The `ui` folder holds a 3D inspector built with Three.js. It shows a real test wafer as a
-3D die map, sends its 8 encoded values through the trained circuit, and draws each qubit's
-state as an arrow in a Bloch sphere. The circuit is simulated in the browser with the trained
-weights, and the page checks its answer against PennyLane's. A second view compares every
-model's scores.
-
-```powershell
-.venv\Scripts\python scripts\export_ui.py    # after training: export wafers and weights
-.venv\Scripts\python scripts\serve_ui.py     # opens http://127.0.0.1:8000
-node tests\check_ui_simulator.mjs              # browser simulator vs PennyLane
+.venv\Scripts\python scripts\train_compare.py   # train and compare all models, about 45 minutes
+.venv\Scripts\python scripts\export_ui.py       # write the model and demo wafers for the site
+.venv\Scripts\python scripts\serve_ui.py        # open the site at http://127.0.0.1:8000
+npm test                                        # JavaScript pipeline and API vs Python
 ```
 
 Use `serve_ui.py` rather than `python -m http.server`, which can stall on large files on Windows.
+
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `src/wafer/` | Data loading, features, splits and the quantum model |
+| `scripts/` | Data preparation, training, export, prediction and the local server |
+| `models/wafer_qml.json` | The trained model used by the site, the API and `predict.py` |
+| `ui/` | The 3D interface, with JavaScript versions of the features and the circuit |
+| `api/predict.js` | The Vercel web API |
+| `results/` | Scores, training log and trained weights |
+| `tests/` | Python tests, and checks that JavaScript matches Python |
+
 Three.js is included under its MIT licence in `ui/vendor`.
 
 ## Dataset citation
