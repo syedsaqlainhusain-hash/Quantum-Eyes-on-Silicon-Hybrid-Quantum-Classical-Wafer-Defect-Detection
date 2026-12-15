@@ -1,0 +1,10 @@
+.venv
+data
+results
+src
+scripts
+tests
+models
+*.md
+requirements.txt
+pytest.ini

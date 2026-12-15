@@ -1,0 +1,9 @@
+{
+  "name": "quantum-eyes-on-silicon",
+  "private": true,
+  "type": "module",
+  "description": "3D interface and web API for the hybrid quantum-classical wafer defect classifier",
+  "scripts": {
+    "test": "node tests/check_ui_simulator.mjs && node tests/check_api.mjs"
+  }
+}

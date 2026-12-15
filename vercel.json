@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo No build step: the site is static files in ui/",
+  "outputDirectory": "ui",
+  "functions": { "api/predict.js": { "maxDuration": 10 } }
+}
