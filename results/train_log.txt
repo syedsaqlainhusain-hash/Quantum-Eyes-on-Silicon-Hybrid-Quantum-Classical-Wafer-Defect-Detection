@@ -1,0 +1,73 @@
+detection seed 0 | Logistic regression             macro F1 0.890  accuracy 0.948     0.0 s
+detection seed 0 | SVM (RBF)                       macro F1 0.921  accuracy 0.962     2.7 s
+detection seed 0 | Random forest                   macro F1 0.915  accuracy 0.960     1.4 s
+detection seed 0 | Small neural net                macro F1 0.916  accuracy 0.960    15.4 s
+  detection seed 0 epoch 5: validation macro F1 0.824, best 0.867
+  detection seed 0 epoch 10: validation macro F1 0.869, best 0.869
+  detection seed 0 epoch 15: validation macro F1 0.881, best 0.891
+  detection seed 0 epoch 20: validation macro F1 0.858, best 0.891
+  detection seed 0 epoch 25: validation macro F1 0.866, best 0.891
+  detection seed 0 epoch 30: validation macro F1 0.869, best 0.891
+detection seed 0 | Quantum                         macro F1 0.919  accuracy 0.962   443.6 s
+detection seed 0 | Random forest, all 28 features  macro F1 0.946  accuracy 0.973     1.4 s
+determination seed 0 | Logistic regression             macro F1 0.771  accuracy 0.849     0.1 s
+determination seed 0 | SVM (RBF)                       macro F1 0.829  accuracy 0.886     1.5 s
+determination seed 0 | Random forest                   macro F1 0.814  accuracy 0.869     1.1 s
+determination seed 0 | Small neural net                macro F1 0.788  accuracy 0.860     3.2 s
+  determination seed 0 epoch 5: validation macro F1 0.672, best 0.672
+  determination seed 0 epoch 10: validation macro F1 0.708, best 0.716
+  determination seed 0 epoch 15: validation macro F1 0.736, best 0.736
+  determination seed 0 epoch 20: validation macro F1 0.734, best 0.741
+  determination seed 0 epoch 25: validation macro F1 0.740, best 0.747
+  determination seed 0 epoch 30: validation macro F1 0.738, best 0.747
+determination seed 0 | Quantum                         macro F1 0.724  accuracy 0.834   396.1 s
+determination seed 0 | Random forest, all 28 features  macro F1 0.868  accuracy 0.909     2.6 s
+detection seed 1 | Logistic regression             macro F1 0.891  accuracy 0.949     0.0 s
+detection seed 1 | SVM (RBF)                       macro F1 0.917  accuracy 0.960     3.2 s
+detection seed 1 | Random forest                   macro F1 0.917  accuracy 0.960     1.4 s
+detection seed 1 | Small neural net                macro F1 0.913  accuracy 0.959     7.7 s
+  detection seed 1 epoch 5: validation macro F1 0.840, best 0.902
+  detection seed 1 epoch 10: validation macro F1 0.861, best 0.902
+  detection seed 1 epoch 15: validation macro F1 0.903, best 0.907
+  detection seed 1 epoch 20: validation macro F1 0.867, best 0.907
+  detection seed 1 epoch 25: validation macro F1 0.878, best 0.907
+  detection seed 1 epoch 30: validation macro F1 0.876, best 0.907
+detection seed 1 | Quantum                         macro F1 0.918  accuracy 0.961   465.6 s
+detection seed 1 | Random forest, all 28 features  macro F1 0.945  accuracy 0.973     1.2 s
+determination seed 1 | Logistic regression             macro F1 0.799  accuracy 0.870     0.1 s
+determination seed 1 | SVM (RBF)                       macro F1 0.859  accuracy 0.899     1.3 s
+determination seed 1 | Random forest                   macro F1 0.842  accuracy 0.885     1.1 s
+determination seed 1 | Small neural net                macro F1 0.817  accuracy 0.878     2.8 s
+  determination seed 1 epoch 5: validation macro F1 0.733, best 0.733
+  determination seed 1 epoch 10: validation macro F1 0.771, best 0.771
+  determination seed 1 epoch 15: validation macro F1 0.787, best 0.787
+  determination seed 1 epoch 20: validation macro F1 0.774, best 0.787
+  determination seed 1 epoch 25: validation macro F1 0.786, best 0.788
+  determination seed 1 epoch 30: validation macro F1 0.788, best 0.789
+determination seed 1 | Quantum                         macro F1 0.795  accuracy 0.861   359.3 s
+determination seed 1 | Random forest, all 28 features  macro F1 0.892  accuracy 0.923     1.3 s
+detection seed 2 | Logistic regression             macro F1 0.886  accuracy 0.946     0.0 s
+detection seed 2 | SVM (RBF)                       macro F1 0.914  accuracy 0.959     2.0 s
+detection seed 2 | Random forest                   macro F1 0.909  accuracy 0.957     1.0 s
+detection seed 2 | Small neural net                macro F1 0.908  accuracy 0.955     3.2 s
+  detection seed 2 epoch 5: validation macro F1 0.878, best 0.897
+  detection seed 2 epoch 10: validation macro F1 0.906, best 0.906
+  detection seed 2 epoch 15: validation macro F1 0.893, best 0.906
+  detection seed 2 epoch 20: validation macro F1 0.890, best 0.906
+  detection seed 2 epoch 25: validation macro F1 0.896, best 0.906
+  detection seed 2 epoch 30: validation macro F1 0.891, best 0.906
+detection seed 2 | Quantum                         macro F1 0.913  accuracy 0.958   507.5 s
+detection seed 2 | Random forest, all 28 features  macro F1 0.941  accuracy 0.971     1.6 s
+determination seed 2 | Logistic regression             macro F1 0.784  accuracy 0.854     0.1 s
+determination seed 2 | SVM (RBF)                       macro F1 0.841  accuracy 0.897     1.7 s
+determination seed 2 | Random forest                   macro F1 0.828  accuracy 0.877     1.4 s
+determination seed 2 | Small neural net                macro F1 0.801  accuracy 0.868     3.6 s
+  determination seed 2 epoch 5: validation macro F1 0.675, best 0.681
+  determination seed 2 epoch 10: validation macro F1 0.704, best 0.704
+  determination seed 2 epoch 15: validation macro F1 0.723, best 0.737
+  determination seed 2 epoch 20: validation macro F1 0.741, best 0.748
+  determination seed 2 epoch 25: validation macro F1 0.749, best 0.751
+  determination seed 2 epoch 30: validation macro F1 0.750, best 0.751
+determination seed 2 | Quantum                         macro F1 0.770  accuracy 0.847   384.6 s
+determination seed 2 | Random forest, all 28 features  macro F1 0.875  accuracy 0.917     1.3 s
+ALL DONE

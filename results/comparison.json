@@ -1,0 +1,2414 @@
+[
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "Logistic regression",
+  "train_seconds": 0.026051998138427734,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    28955,
+    530
+   ],
+   [
+    1270,
+    3832
+   ]
+  ],
+  "accuracy": 0.9479573250065053,
+  "balanced_accuracy": 0.8665513834878866,
+  "macro_f1": 0.889829937399601,
+  "threshold": 0.8,
+  "defect_precision": 0.8784961027051811,
+  "defect_recall": 0.751078008624069,
+  "defect_f1": 0.8098055790363483
+ },
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "SVM (RBF)",
+  "train_seconds": 2.746243953704834,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29138,
+    347
+   ],
+   [
+    964,
+    4138
+   ]
+  ],
+  "accuracy": 0.9620955850464047,
+  "balanced_accuracy": 0.8996428962444079,
+  "macro_f1": 0.9206254387916628,
+  "threshold": 0.8700000000000001,
+  "defect_precision": 0.9226309921962096,
+  "defect_recall": 0.8110544884359074,
+  "defect_f1": 0.8632523208511526
+ },
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "Random forest",
+  "train_seconds": 1.422468662261963,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29225,
+    260
+   ],
+   [
+    1109,
+    3993
+   ]
+  ],
+  "accuracy": 0.9604186544077254,
+  "balanced_accuracy": 0.8869081090006699,
+  "macro_f1": 0.9153877192813321,
+  "threshold": 0.8,
+  "defect_precision": 0.9388666823418763,
+  "defect_recall": 0.7826342610740886,
+  "defect_f1": 0.8536611437733832
+ },
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "Small neural net",
+  "train_seconds": 15.356681823730469,
+  "parameters": 112,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29057,
+    428
+   ],
+   [
+    969,
+    4133
+   ]
+  ],
+  "accuracy": 0.9596091016856044,
+  "balanced_accuracy": 0.8977793125380444,
+  "macro_f1": 0.9159766345952358,
+  "threshold": 0.7300000000000001,
+  "defect_precision": 0.9061609296206972,
+  "defect_recall": 0.8100744805958447,
+  "defect_f1": 0.8554279209355272
+ },
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "Quantum",
+  "train_seconds": 443.5754768848419,
+  "parameters": 114,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29143,
+    342
+   ],
+   [
+    989,
+    4113
+   ]
+  ],
+  "accuracy": 0.9615173331020326,
+  "balanced_accuracy": 0.8972776655199506,
+  "macro_f1": 0.9192022540296723,
+  "threshold": 0.7300000000000001,
+  "defect_precision": 0.9232323232323232,
+  "defect_recall": 0.8061544492355939,
+  "defect_f1": 0.8607303547138223
+ },
+ {
+  "task": "detection",
+  "seed": 0,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 1.35581636428833,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34587,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29120,
+    365
+   ],
+   [
+    560,
+    4542
+   ]
+  ],
+  "accuracy": 0.9732558475727875,
+  "balanced_accuracy": 0.9389299730304235,
+  "macro_f1": 0.9459744659621265,
+  "threshold": 0.7400000000000001,
+  "defect_precision": 0.9256164662726717,
+  "defect_recall": 0.8902391219129753,
+  "defect_f1": 0.9075831751423719
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "Logistic regression",
+  "train_seconds": 0.10480833053588867,
+  "parameters": null,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    744,
+    41,
+    9,
+    1,
+    35,
+    0,
+    23,
+    6
+   ],
+   [
+    12,
+    87,
+    2,
+    0,
+    5,
+    0,
+    5,
+    0
+   ],
+   [
+    7,
+    7,
+    862,
+    16,
+    62,
+    2,
+    25,
+    57
+   ],
+   [
+    2,
+    0,
+    47,
+    1852,
+    0,
+    0,
+    3,
+    32
+   ],
+   [
+    64,
+    66,
+    73,
+    1,
+    428,
+    0,
+    5,
+    81
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    30,
+    0,
+    0
+   ],
+   [
+    11,
+    10,
+    4,
+    0,
+    3,
+    4,
+    141,
+    1
+   ],
+   [
+    1,
+    6,
+    11,
+    5,
+    27,
+    0,
+    1,
+    187
+   ]
+  ],
+  "accuracy": 0.8485501567398119,
+  "balanced_accuracy": 0.828640163138523,
+  "macro_f1": 0.7710606978529719
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "SVM (RBF)",
+  "train_seconds": 1.4508957862854004,
+  "parameters": null,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    792,
+    9,
+    10,
+    1,
+    33,
+    0,
+    9,
+    5
+   ],
+   [
+    10,
+    89,
+    1,
+    0,
+    6,
+    0,
+    5,
+    0
+   ],
+   [
+    3,
+    3,
+    904,
+    22,
+    54,
+    0,
+    15,
+    37
+   ],
+   [
+    2,
+    0,
+    40,
+    1884,
+    0,
+    0,
+    0,
+    10
+   ],
+   [
+    46,
+    34,
+    59,
+    2,
+    485,
+    0,
+    15,
+    77
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    28,
+    2,
+    0
+   ],
+   [
+    15,
+    9,
+    2,
+    0,
+    0,
+    1,
+    147,
+    0
+   ],
+   [
+    0,
+    2,
+    14,
+    5,
+    22,
+    0,
+    2,
+    193
+   ]
+  ],
+  "accuracy": 0.8859717868338558,
+  "balanced_accuracy": 0.8540528710120074,
+  "macro_f1": 0.8292412777065293
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "Random forest",
+  "train_seconds": 1.1317832469940186,
+  "parameters": null,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    774,
+    22,
+    10,
+    0,
+    39,
+    0,
+    9,
+    5
+   ],
+   [
+    9,
+    92,
+    1,
+    0,
+    4,
+    0,
+    5,
+    0
+   ],
+   [
+    5,
+    3,
+    896,
+    12,
+    69,
+    0,
+    19,
+    34
+   ],
+   [
+    0,
+    0,
+    69,
+    1848,
+    0,
+    0,
+    1,
+    18
+   ],
+   [
+    58,
+    57,
+    58,
+    1,
+    461,
+    0,
+    11,
+    72
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    1,
+    0
+   ],
+   [
+    14,
+    9,
+    4,
+    0,
+    0,
+    0,
+    146,
+    1
+   ],
+   [
+    1,
+    1,
+    16,
+    4,
+    25,
+    0,
+    1,
+    190
+   ]
+  ],
+  "accuracy": 0.8691222570532915,
+  "balanced_accuracy": 0.8492185259214869,
+  "macro_f1": 0.8141254654853142
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "Small neural net",
+  "train_seconds": 3.1686549186706543,
+  "parameters": 161,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    762,
+    29,
+    11,
+    1,
+    38,
+    0,
+    15,
+    3
+   ],
+   [
+    11,
+    90,
+    0,
+    0,
+    7,
+    0,
+    3,
+    0
+   ],
+   [
+    6,
+    4,
+    850,
+    33,
+    77,
+    2,
+    23,
+    43
+   ],
+   [
+    1,
+    0,
+    27,
+    1880,
+    1,
+    0,
+    0,
+    27
+   ],
+   [
+    68,
+    50,
+    66,
+    0,
+    461,
+    0,
+    7,
+    66
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    1,
+    0
+   ],
+   [
+    15,
+    10,
+    4,
+    0,
+    3,
+    3,
+    139,
+    0
+   ],
+   [
+    1,
+    5,
+    18,
+    5,
+    31,
+    0,
+    1,
+    177
+   ]
+  ],
+  "accuracy": 0.859717868338558,
+  "balanced_accuracy": 0.8298902070796345,
+  "macro_f1": 0.788394706513295
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "Quantum",
+  "train_seconds": 396.1059832572937,
+  "parameters": 168,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    741,
+    43,
+    11,
+    1,
+    34,
+    0,
+    23,
+    6
+   ],
+   [
+    10,
+    87,
+    2,
+    1,
+    6,
+    1,
+    2,
+    2
+   ],
+   [
+    9,
+    2,
+    881,
+    11,
+    63,
+    9,
+    31,
+    32
+   ],
+   [
+    0,
+    0,
+    57,
+    1850,
+    0,
+    0,
+    5,
+    24
+   ],
+   [
+    77,
+    85,
+    69,
+    0,
+    367,
+    0,
+    16,
+    104
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    4,
+    0
+   ],
+   [
+    14,
+    14,
+    4,
+    0,
+    2,
+    6,
+    134,
+    0
+   ],
+   [
+    0,
+    7,
+    17,
+    6,
+    36,
+    0,
+    0,
+    172
+   ]
+  ],
+  "accuracy": 0.8342476489028213,
+  "balanced_accuracy": 0.7901692000061802,
+  "macro_f1": 0.7237725587429219
+ },
+ {
+  "task": "determination",
+  "seed": 0,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 2.615396499633789,
+  "parameters": null,
+  "n_train": 3941,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    819,
+    18,
+    6,
+    0,
+    8,
+    0,
+    2,
+    6
+   ],
+   [
+    4,
+    98,
+    1,
+    0,
+    2,
+    0,
+    6,
+    0
+   ],
+   [
+    2,
+    0,
+    931,
+    15,
+    58,
+    0,
+    15,
+    17
+   ],
+   [
+    0,
+    0,
+    66,
+    1858,
+    0,
+    0,
+    1,
+    11
+   ],
+   [
+    40,
+    35,
+    41,
+    1,
+    544,
+    0,
+    15,
+    42
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    1,
+    0
+   ],
+   [
+    14,
+    3,
+    3,
+    0,
+    0,
+    1,
+    152,
+    1
+   ],
+   [
+    0,
+    1,
+    10,
+    2,
+    16,
+    0,
+    0,
+    209
+   ]
+  ],
+  "accuracy": 0.9090909090909091,
+  "balanced_accuracy": 0.896123289197921,
+  "macro_f1": 0.8682223110165331
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "Logistic regression",
+  "train_seconds": 0.023374557495117188,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29026,
+    467
+   ],
+   [
+    1303,
+    3810
+   ]
+  ],
+  "accuracy": 0.9488528000924695,
+  "balanced_accuracy": 0.8646625659279744,
+  "macro_f1": 0.8909569101860546,
+  "threshold": 0.8,
+  "defect_precision": 0.8908113163432312,
+  "defect_recall": 0.7451593976139252,
+  "defect_f1": 0.8115015974440895
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "SVM (RBF)",
+  "train_seconds": 3.232675790786743,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29051,
+    442
+   ],
+   [
+    950,
+    4163
+   ]
+  ],
+  "accuracy": 0.959775761428654,
+  "balanced_accuracy": 0.8996062466704982,
+  "macro_f1": 0.9166816664815169,
+  "threshold": 0.81,
+  "defect_precision": 0.9040173724212812,
+  "defect_recall": 0.8141991003324858,
+  "defect_f1": 0.856760650339576
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "Random forest",
+  "train_seconds": 1.3849077224731445,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29124,
+    369
+   ],
+   [
+    1005,
+    4108
+   ]
+  ],
+  "accuracy": 0.9602959024446628,
+  "balanced_accuracy": 0.8954653813739306,
+  "macro_f1": 0.9168402856662249,
+  "threshold": 0.76,
+  "defect_precision": 0.9175787357605539,
+  "defect_recall": 0.8034422061412086,
+  "defect_f1": 0.856725755995829
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "Small neural net",
+  "train_seconds": 7.748485565185547,
+  "parameters": 112,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29113,
+    380
+   ],
+   [
+    1047,
+    4066
+   ]
+  ],
+  "accuracy": 0.9587643761197481,
+  "balanced_accuracy": 0.8911717186631793,
+  "macro_f1": 0.9133974608850722,
+  "threshold": 0.79,
+  "defect_precision": 0.9145299145299145,
+  "defect_recall": 0.7952278505769607,
+  "defect_f1": 0.8507166021550371
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "Quantum",
+  "train_seconds": 465.6289973258972,
+  "parameters": 114,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29132,
+    361
+   ],
+   [
+    989,
+    4124
+   ]
+  ],
+  "accuracy": 0.9609894237993412,
+  "balanced_accuracy": 0.8971656459316633,
+  "macro_f1": 0.9183500048827704,
+  "threshold": 0.7100000000000001,
+  "defect_precision": 0.9195094760312151,
+  "defect_recall": 0.8065714844513984,
+  "defect_f1": 0.8593456970202126
+ },
+ {
+  "task": "detection",
+  "seed": 1,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 1.2146022319793701,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34606,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29120,
+    373
+   ],
+   [
+    574,
+    4539
+   ]
+  ],
+  "accuracy": 0.9726348032133156,
+  "balanced_accuracy": 0.9375450359129793,
+  "macro_f1": 0.9447680122180905,
+  "threshold": 0.7500000000000001,
+  "defect_precision": 0.9240635179153095,
+  "defect_recall": 0.8877371406219441,
+  "defect_f1": 0.9055361596009975
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "Logistic regression",
+  "train_seconds": 0.08587765693664551,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    770,
+    27,
+    4,
+    0,
+    24,
+    1,
+    25,
+    8
+   ],
+   [
+    3,
+    86,
+    3,
+    0,
+    9,
+    0,
+    6,
+    4
+   ],
+   [
+    3,
+    3,
+    900,
+    17,
+    55,
+    1,
+    15,
+    44
+   ],
+   [
+    1,
+    0,
+    45,
+    1869,
+    0,
+    0,
+    2,
+    19
+   ],
+   [
+    53,
+    33,
+    91,
+    0,
+    452,
+    1,
+    6,
+    83
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    1,
+    9,
+    5,
+    0,
+    1,
+    5,
+    152,
+    1
+   ],
+   [
+    3,
+    3,
+    9,
+    6,
+    30,
+    0,
+    2,
+    185
+   ]
+  ],
+  "accuracy": 0.8704937304075235,
+  "balanced_accuracy": 0.8478919448970594,
+  "macro_f1": 0.7985964769465346
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "SVM (RBF)",
+  "train_seconds": 1.274670124053955,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    801,
+    13,
+    4,
+    0,
+    27,
+    0,
+    8,
+    6
+   ],
+   [
+    4,
+    96,
+    1,
+    0,
+    9,
+    0,
+    0,
+    1
+   ],
+   [
+    4,
+    2,
+    903,
+    21,
+    65,
+    0,
+    13,
+    30
+   ],
+   [
+    1,
+    0,
+    43,
+    1888,
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    41,
+    28,
+    68,
+    0,
+    516,
+    0,
+    8,
+    58
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    28,
+    1,
+    0
+   ],
+   [
+    3,
+    6,
+    3,
+    0,
+    2,
+    1,
+    158,
+    1
+   ],
+   [
+    1,
+    3,
+    10,
+    2,
+    21,
+    0,
+    1,
+    200
+   ]
+  ],
+  "accuracy": 0.899294670846395,
+  "balanced_accuracy": 0.8842570093379918,
+  "macro_f1": 0.8586116656627395
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "Random forest",
+  "train_seconds": 1.051377296447754,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    797,
+    16,
+    4,
+    1,
+    28,
+    0,
+    6,
+    7
+   ],
+   [
+    4,
+    92,
+    1,
+    0,
+    8,
+    0,
+    4,
+    2
+   ],
+   [
+    3,
+    2,
+    885,
+    25,
+    75,
+    0,
+    12,
+    36
+   ],
+   [
+    1,
+    0,
+    53,
+    1872,
+    0,
+    0,
+    0,
+    10
+   ],
+   [
+    49,
+    35,
+    71,
+    0,
+    493,
+    0,
+    6,
+    65
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    1,
+    8,
+    7,
+    0,
+    1,
+    1,
+    156,
+    0
+   ],
+   [
+    2,
+    2,
+    11,
+    2,
+    28,
+    0,
+    0,
+    193
+   ]
+  ],
+  "accuracy": 0.8849921630094044,
+  "balanced_accuracy": 0.8711682281982339,
+  "macro_f1": 0.8420145666013493
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "Small neural net",
+  "train_seconds": 2.8127636909484863,
+  "parameters": 161,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    792,
+    23,
+    4,
+    1,
+    16,
+    1,
+    18,
+    4
+   ],
+   [
+    2,
+    92,
+    0,
+    1,
+    8,
+    0,
+    6,
+    2
+   ],
+   [
+    3,
+    10,
+    879,
+    26,
+    58,
+    0,
+    32,
+    30
+   ],
+   [
+    1,
+    1,
+    52,
+    1868,
+    0,
+    0,
+    1,
+    13
+   ],
+   [
+    52,
+    34,
+    82,
+    0,
+    485,
+    1,
+    8,
+    57
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    2,
+    7,
+    1,
+    0,
+    3,
+    2,
+    159,
+    0
+   ],
+   [
+    3,
+    8,
+    11,
+    5,
+    34,
+    0,
+    1,
+    176
+   ]
+  ],
+  "accuracy": 0.877742946708464,
+  "balanced_accuracy": 0.8612956105627124,
+  "macro_f1": 0.8167846993195566
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "Quantum",
+  "train_seconds": 359.25325560569763,
+  "parameters": 168,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    751,
+    32,
+    6,
+    1,
+    42,
+    1,
+    23,
+    3
+   ],
+   [
+    3,
+    87,
+    3,
+    0,
+    8,
+    1,
+    7,
+    2
+   ],
+   [
+    8,
+    3,
+    868,
+    19,
+    78,
+    0,
+    20,
+    42
+   ],
+   [
+    1,
+    0,
+    43,
+    1861,
+    0,
+    0,
+    0,
+    31
+   ],
+   [
+    56,
+    55,
+    74,
+    0,
+    454,
+    0,
+    2,
+    78
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    1,
+    8,
+    4,
+    0,
+    2,
+    3,
+    156,
+    0
+   ],
+   [
+    1,
+    3,
+    9,
+    6,
+    30,
+    0,
+    2,
+    187
+   ]
+  ],
+  "accuracy": 0.8606974921630094,
+  "balanced_accuracy": 0.8461548232423415,
+  "macro_f1": 0.7945613840633017
+ },
+ {
+  "task": "determination",
+  "seed": 1,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 1.341475248336792,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    825,
+    11,
+    4,
+    1,
+    11,
+    0,
+    3,
+    4
+   ],
+   [
+    3,
+    99,
+    0,
+    1,
+    4,
+    0,
+    4,
+    0
+   ],
+   [
+    4,
+    1,
+    940,
+    16,
+    50,
+    0,
+    14,
+    13
+   ],
+   [
+    1,
+    0,
+    52,
+    1879,
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    27,
+    24,
+    54,
+    0,
+    562,
+    0,
+    9,
+    43
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    2,
+    2,
+    4,
+    0,
+    1,
+    2,
+    163,
+    0
+   ],
+   [
+    0,
+    0,
+    9,
+    2,
+    15,
+    0,
+    0,
+    212
+   ]
+  ],
+  "accuracy": 0.9226097178683386,
+  "balanced_accuracy": 0.9172044479622645,
+  "macro_f1": 0.8921219405170973
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "Logistic regression",
+  "train_seconds": 0.014527082443237305,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    28909,
+    580
+   ],
+   [
+    1298,
+    3816
+   ]
+  ],
+  "accuracy": 0.9457272490824495,
+  "balanced_accuracy": 0.8632592934536231,
+  "macro_f1": 0.8855321325208607,
+  "threshold": 0.7500000000000001,
+  "defect_precision": 0.8680618744313012,
+  "defect_recall": 0.7461869378177551,
+  "defect_f1": 0.8025236593059937
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "SVM (RBF)",
+  "train_seconds": 2.0011847019195557,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29116,
+    373
+   ],
+   [
+    1043,
+    4071
+   ]
+  ],
+  "accuracy": 0.9590786925989077,
+  "balanced_accuracy": 0.8917006371850236,
+  "macro_f1": 0.9140562907327929,
+  "threshold": 0.8300000000000001,
+  "defect_precision": 0.9160666066606661,
+  "defect_recall": 0.7960500586624951,
+  "defect_f1": 0.8518518518518519
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "Random forest",
+  "train_seconds": 1.018728256225586,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29171,
+    318
+   ],
+   [
+    1163,
+    3951
+   ]
+  ],
+  "accuracy": 0.9572002427535184,
+  "balanced_accuracy": 0.8809006892834887,
+  "macro_f1": 0.9087024955171275,
+  "threshold": 0.77,
+  "defect_precision": 0.9255094869992972,
+  "defect_recall": 0.7725850606179117,
+  "defect_f1": 0.8421613556431845
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "Small neural net",
+  "train_seconds": 3.226950168609619,
+  "parameters": 112,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    28929,
+    560
+   ],
+   [
+    983,
+    4131
+   ]
+  ],
+  "accuracy": 0.9554084905933011,
+  "balanced_accuracy": 0.894396212885596,
+  "macro_f1": 0.9083276584428492,
+  "threshold": 0.7400000000000001,
+  "defect_precision": 0.8806224685568109,
+  "defect_recall": 0.8077825576847869,
+  "defect_f1": 0.8426313105558388
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "Quantum",
+  "train_seconds": 507.459148645401,
+  "parameters": 114,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29030,
+    459
+   ],
+   [
+    999,
+    4115
+   ]
+  ],
+  "accuracy": 0.9578649250065023,
+  "balanced_accuracy": 0.8945443826498318,
+  "macro_f1": 0.9125038754071415,
+  "threshold": 0.6900000000000001,
+  "defect_precision": 0.8996501967643201,
+  "defect_recall": 0.8046538912788423,
+  "defect_f1": 0.8495045417010735
+ },
+ {
+  "task": "detection",
+  "seed": 2,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 1.5771687030792236,
+  "parameters": null,
+  "n_train": 5000,
+  "n_test": 34603,
+  "classes": [
+   "normal",
+   "defect"
+  ],
+  "confusion": [
+   [
+    29179,
+    310
+   ],
+   [
+    690,
+    4424
+   ]
+  ],
+  "accuracy": 0.971100771609398,
+  "balanced_accuracy": 0.9272819333957382,
+  "macro_f1": 0.940804805296992,
+  "threshold": 0.76,
+  "defect_precision": 0.9345162653147444,
+  "defect_recall": 0.8650762612436449,
+  "defect_f1": 0.8984565393988627
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "Logistic regression",
+  "train_seconds": 0.09430408477783203,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    764,
+    37,
+    3,
+    0,
+    28,
+    2,
+    20,
+    5
+   ],
+   [
+    6,
+    91,
+    1,
+    0,
+    1,
+    0,
+    9,
+    3
+   ],
+   [
+    4,
+    3,
+    852,
+    18,
+    84,
+    1,
+    25,
+    50
+   ],
+   [
+    0,
+    0,
+    56,
+    1837,
+    0,
+    0,
+    5,
+    38
+   ],
+   [
+    56,
+    49,
+    74,
+    0,
+    442,
+    0,
+    4,
+    94
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    3,
+    15,
+    4,
+    0,
+    5,
+    3,
+    144,
+    0
+   ],
+   [
+    2,
+    3,
+    5,
+    4,
+    21,
+    0,
+    3,
+    201
+   ]
+  ],
+  "accuracy": 0.85423197492163,
+  "balanced_accuracy": 0.8453779504009993,
+  "macro_f1": 0.7840059631086111
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "SVM (RBF)",
+  "train_seconds": 1.6561331748962402,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    797,
+    17,
+    5,
+    0,
+    27,
+    2,
+    7,
+    4
+   ],
+   [
+    5,
+    90,
+    1,
+    1,
+    2,
+    0,
+    10,
+    2
+   ],
+   [
+    1,
+    1,
+    906,
+    19,
+    65,
+    0,
+    14,
+    31
+   ],
+   [
+    0,
+    0,
+    38,
+    1890,
+    0,
+    0,
+    0,
+    8
+   ],
+   [
+    40,
+    29,
+    62,
+    0,
+    508,
+    0,
+    12,
+    68
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    26,
+    2,
+    0
+   ],
+   [
+    3,
+    5,
+    2,
+    1,
+    10,
+    0,
+    152,
+    1
+   ],
+   [
+    2,
+    2,
+    8,
+    1,
+    17,
+    0,
+    0,
+    209
+   ]
+  ],
+  "accuracy": 0.8969435736677116,
+  "balanced_accuracy": 0.8674595471000337,
+  "macro_f1": 0.8413327643190733
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "Random forest",
+  "train_seconds": 1.3657145500183105,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    790,
+    26,
+    4,
+    0,
+    25,
+    2,
+    10,
+    2
+   ],
+   [
+    2,
+    99,
+    2,
+    0,
+    3,
+    0,
+    5,
+    0
+   ],
+   [
+    1,
+    2,
+    878,
+    17,
+    84,
+    0,
+    18,
+    37
+   ],
+   [
+    0,
+    0,
+    61,
+    1841,
+    0,
+    0,
+    3,
+    31
+   ],
+   [
+    46,
+    49,
+    57,
+    0,
+    481,
+    0,
+    5,
+    81
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    4,
+    9,
+    4,
+    1,
+    5,
+    0,
+    151,
+    0
+   ],
+   [
+    2,
+    2,
+    8,
+    1,
+    18,
+    0,
+    1,
+    207
+   ]
+  ],
+  "accuracy": 0.8769592476489029,
+  "balanced_accuracy": 0.8765097948181358,
+  "macro_f1": 0.8276771532066733
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "Small neural net",
+  "train_seconds": 3.563741445541382,
+  "parameters": 161,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    779,
+    24,
+    3,
+    1,
+    24,
+    2,
+    22,
+    4
+   ],
+   [
+    5,
+    92,
+    1,
+    0,
+    2,
+    0,
+    9,
+    2
+   ],
+   [
+    1,
+    2,
+    864,
+    14,
+    66,
+    1,
+    38,
+    51
+   ],
+   [
+    0,
+    0,
+    63,
+    1840,
+    0,
+    0,
+    4,
+    29
+   ],
+   [
+    54,
+    38,
+    73,
+    0,
+    475,
+    0,
+    7,
+    72
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    4,
+    7,
+    3,
+    0,
+    5,
+    5,
+    150,
+    0
+   ],
+   [
+    2,
+    2,
+    6,
+    4,
+    20,
+    0,
+    4,
+    201
+   ]
+  ],
+  "accuracy": 0.8679467084639498,
+  "balanced_accuracy": 0.8603745055064148,
+  "macro_f1": 0.8005712743410205
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "Quantum",
+  "train_seconds": 384.5503475666046,
+  "parameters": 168,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    729,
+    33,
+    9,
+    0,
+    38,
+    1,
+    46,
+    3
+   ],
+   [
+    5,
+    86,
+    1,
+    1,
+    1,
+    0,
+    7,
+    10
+   ],
+   [
+    3,
+    2,
+    870,
+    6,
+    95,
+    0,
+    43,
+    18
+   ],
+   [
+    0,
+    0,
+    74,
+    1838,
+    0,
+    0,
+    8,
+    16
+   ],
+   [
+    54,
+    70,
+    69,
+    0,
+    445,
+    0,
+    3,
+    78
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    2,
+    15,
+    4,
+    0,
+    6,
+    3,
+    143,
+    1
+   ],
+   [
+    1,
+    8,
+    20,
+    2,
+    26,
+    0,
+    0,
+    182
+   ]
+  ],
+  "accuracy": 0.8467868338557993,
+  "balanced_accuracy": 0.8267544031056471,
+  "macro_f1": 0.7703181038833693
+ },
+ {
+  "task": "determination",
+  "seed": 2,
+  "model": "Random forest, all 28 features",
+  "train_seconds": 1.3325872421264648,
+  "parameters": null,
+  "n_train": 3942,
+  "n_test": 5104,
+  "classes": [
+   "Center",
+   "Donut",
+   "Edge-Loc",
+   "Edge-Ring",
+   "Loc",
+   "Near-full",
+   "Random",
+   "Scratch"
+  ],
+  "confusion": [
+   [
+    813,
+    22,
+    6,
+    0,
+    13,
+    1,
+    3,
+    1
+   ],
+   [
+    0,
+    101,
+    1,
+    1,
+    2,
+    0,
+    6,
+    0
+   ],
+   [
+    0,
+    1,
+    942,
+    12,
+    46,
+    0,
+    23,
+    13
+   ],
+   [
+    0,
+    0,
+    61,
+    1871,
+    0,
+    0,
+    0,
+    4
+   ],
+   [
+    24,
+    32,
+    39,
+    0,
+    566,
+    0,
+    11,
+    47
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0
+   ],
+   [
+    1,
+    8,
+    2,
+    0,
+    6,
+    0,
+    154,
+    3
+   ],
+   [
+    1,
+    0,
+    9,
+    1,
+    21,
+    0,
+    2,
+    205
+   ]
+  ],
+  "accuracy": 0.9171238244514106,
+  "balanced_accuracy": 0.907647122808982,
+  "macro_f1": 0.875491882147984
+ }
+]

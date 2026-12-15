@@ -14,7 +14,26 @@ The quantum circuit runs on a simulator, not on quantum hardware.
 
 ## Results
 
-RESULTS_TABLE
+Averaged over 3 runs, each with a different split by production lot. Test wafers come from
+lots that were never seen in training. The score is macro F1, where 1.0 is perfect. Every model
+except the last row sees the same 8 inputs as the quantum circuit.
+
+| Model | Detection | Determination | Trainable parameters |
+|---|---|---|---|
+| Logistic regression | 0.889 ± 0.002 | 0.785 ± 0.011 | |
+| SVM (RBF kernel) | **0.917 ± 0.003** | **0.843 ± 0.012** | |
+| Random forest | 0.914 ± 0.004 | 0.828 ± 0.011 | |
+| Small neural net | 0.913 ± 0.003 | 0.802 ± 0.012 | 112 / 161 |
+| **Quantum circuit, 8 qubits** | **0.917 ± 0.003** | 0.763 ± 0.029 | 114 / 168 |
+| Random forest on all 28 features | 0.944 ± 0.002 | 0.879 ± 0.010 | |
+
+- **Detection:** the quantum circuit ties the best classical model. It finds 81% of defective
+  wafers, and 91% of its alarms are real defects.
+- **Determination:** the quantum circuit scores lowest. Its weakest class is Loc, which it
+  recognises 59% of the time, against 70% for the SVM.
+- **Inputs matter more than the model:** every model does better with all 28 features than with
+  the 8 that fit on the qubits.
+- **Training cost:** about 8 minutes per quantum run on a laptop CPU, against seconds for the classical models.
 
 ## How it works
 
